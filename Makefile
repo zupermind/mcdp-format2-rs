@@ -38,7 +38,7 @@ test-release:
 test-verbose:
 	cargo run --  --verbose --pattern '$(SAMPLES_PATTERN)' --min-files $(MIN_FILES) $(SAMPLES)
 
-pre-circle-tests:
+pre-circle-test-run:
 	  git lfs install
 	  git lfs fetch
 	  git lfs checkout

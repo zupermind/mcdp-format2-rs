@@ -1,0 +1,9 @@
+# Avoid manually changing this file - use `zuper-changetrack modify` instead
+branch: z7-stage-v3-2612-TEMPLATE-600-v18-retemplate
+category: changed
+commits: []
+date: '2026-12-04'
+issues: []
+kind: ci
+status: COMPLETED
+title: 'TEMPLATE-600: retemplate with zuper-templating 18.4'
