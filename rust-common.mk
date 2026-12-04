@@ -20,14 +20,14 @@ docs:
 	$(MAKE) -C docs
 
 tag:
-	zuper-figaro-cargo tag --extra-tag-suffix /$(SCOPE) --allow-dirty
+	zuper-cargo tag --extra-tag-suffix /$(SCOPE) --allow-dirty
 
 upload:
-	zuper-figaro-cargo upload --which last-tag --allow-dirty
+	zuper-cargo upload --which last-tag --allow-dirty
 
 upload-no-verify:
-	zuper-figaro-cargo upload --which last-tag --allow-dirty --no-verify
+	zuper-cargo upload --which last-tag --allow-dirty --no-verify
 
-# sigil 3c5b3b5d94da7b021a496fec2d0b0242
-# template-meta template-version=2.6
-# template-meta zuper-templating-version=16.15.2610201932
+# sigil 518ce2bcde4edaacd458e36c08094c5a
+# template-meta template-version=3.0
+# template-meta zuper-templating-version=18.4.2612031336

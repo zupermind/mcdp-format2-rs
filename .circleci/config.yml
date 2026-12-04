@@ -110,7 +110,7 @@ orbs:
 jobs:
   pre-gate:
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v1@sha256:7063873cca2cb805fe86e319e7e8e2fb5faabf70e305def3ee49ad21d0be968b
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -138,7 +138,7 @@ jobs:
     environment:
       CARGO_HOME: /root/.cargo
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v1@sha256:60b7acaae65cc891343d9feac74a743ae1a0c59d0a1c2c9bb69c156f62727f68
+    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v4@sha256:4d0d42e465f825795bc4c9639976075d07e164623efae64e6d01c82a07e5a00f
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -165,7 +165,7 @@ jobs:
         name: Create release tag
         command: |
           mkdir -p out
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/tag --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-figaro-cargo tag --extra-tag-suffix "/${Z_DISTRO}-${Z_UNIVERSE}" --allow-dirty --structured-output out/release-tag.json
+          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/tag --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools tag --extra-tag-suffix "/${Z_DISTRO}-${Z_UNIVERSE}" --allow-dirty --structured-output out/release-tag.json
     - run:
         name: Push release tag
         command: |
@@ -184,7 +184,7 @@ jobs:
             "refs/tags/${release_tag}:refs/tags/${release_tag}"
     - run:
         name: Upload release
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/upload --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-figaro-cargo upload --which last-tag --allow-dirty --no-verify
+        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/upload --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools upload --which last-tag --allow-dirty --no-verify
     - store_artifacts:
         path: out/saferun
         destination: saferun
@@ -275,7 +275,7 @@ jobs:
       ZUPER_RS_LINT_OUTPUT_DIR: out/zuper-rs-lint
       ZUPER_RS_LINT_TEST_RESULTS_DIR: out/test-results
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v1@sha256:7063873cca2cb805fe86e319e7e8e2fb5faabf70e305def3ee49ad21d0be968b
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -401,7 +401,7 @@ jobs:
       ZUPER_RS_LINT_OUTPUT_DIR: out/zuper-rs-lint
       ZUPER_RS_LINT_TEST_RESULTS_DIR: out/test-results
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v1@sha256:7063873cca2cb805fe86e319e7e8e2fb5faabf70e305def3ee49ad21d0be968b
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -530,7 +530,7 @@ jobs:
       ZUPER_RS_LINT_OUTPUT_DIR: out/zuper-rs-lint
       ZUPER_RS_LINT_TEST_RESULTS_DIR: out/test-results
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v1@sha256:7063873cca2cb805fe86e319e7e8e2fb5faabf70e305def3ee49ad21d0be968b
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -573,7 +573,7 @@ jobs:
     environment:
       CARGO_HOME: /root/.cargo
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v1@sha256:7063873cca2cb805fe86e319e7e8e2fb5faabf70e305def3ee49ad21d0be968b
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -613,7 +613,7 @@ jobs:
       RUST_BACKTRACE: full
       ZUPER_CIRCLE_LOGICAL_JOB: test-run
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v1@sha256:60b7acaae65cc891343d9feac74a743ae1a0c59d0a1c2c9bb69c156f62727f68
+    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v4@sha256:4d0d42e465f825795bc4c9639976075d07e164623efae64e6d01c82a07e5a00f
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -640,9 +640,6 @@ jobs:
     - store_artifacts:
         path: build-stats
         destination: build-stats
-    - run:
-        name: pre-circle-tests
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-tests --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-tests
     - run:
         name: pre-circle-test-compile
         command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-test-compile --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-test-compile
@@ -737,7 +734,7 @@ jobs:
     environment:
       CARGO_HOME: /root/.cargo
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v1@sha256:60b7acaae65cc891343d9feac74a743ae1a0c59d0a1c2c9bb69c156f62727f68
+    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v4@sha256:4d0d42e465f825795bc4c9639976075d07e164623efae64e6d01c82a07e5a00f
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -797,7 +794,7 @@ jobs:
   test-run-aggregate:
     resource_class: small
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v1@sha256:7063873cca2cb805fe86e319e7e8e2fb5faabf70e305def3ee49ad21d0be968b
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -809,7 +806,7 @@ jobs:
     environment:
       CARGO_HOME: /root/.cargo
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v1@sha256:60b7acaae65cc891343d9feac74a743ae1a0c59d0a1c2c9bb69c156f62727f68
+    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v4@sha256:4d0d42e465f825795bc4c9639976075d07e164623efae64e6d01c82a07e5a00f
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -860,7 +857,7 @@ jobs:
     environment:
       CARGO_HOME: /root/.cargo
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v1@sha256:60b7acaae65cc891343d9feac74a743ae1a0c59d0a1c2c9bb69c156f62727f68
+    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v4@sha256:4d0d42e465f825795bc4c9639976075d07e164623efae64e6d01c82a07e5a00f
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -897,7 +894,7 @@ jobs:
     environment:
       CARGO_HOME: /root/.cargo
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v1@sha256:60b7acaae65cc891343d9feac74a743ae1a0c59d0a1c2c9bb69c156f62727f68
+    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v4@sha256:4d0d42e465f825795bc4c9639976075d07e164623efae64e6d01c82a07e5a00f
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -931,7 +928,7 @@ jobs:
         path: out/saferun
         destination: saferun
 
-# sigil 27c2a4e375caffa1f1ee1497a8751f75
+# sigil 3bbda786fe51603bcdbd750061550a5b
 # template-meta agent-advice=Do not modify this file directly; it is autogenerated by zuper-templating from project.rsp2.yaml. Modify project.rsp2.yaml instead; direct changes require explicit user permission.
-# template-meta template-version=2.6
-# template-meta zuper-templating-version=16.15.2610201932
+# template-meta template-version=3.0
+# template-meta zuper-templating-version=18.4.2612031336

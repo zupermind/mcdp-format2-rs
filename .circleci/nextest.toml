@@ -1,7 +1,7 @@
 [profile.ci]
 # Disable retries on CI
 retries = 0
-# Fail after the first test failure
+# Keep running the other tests after a test fails, so that one failure does not hide the others
 fail-fast = false
 # Show verbose output
 status-level = "all"
@@ -22,6 +22,6 @@ path = "junit.xml"
 store-success-output = false
 store-failure-output = true
 
-# sigil fb990948a6a606ef00ae049e0ab71b1e
-# template-meta template-version=2.3
-# template-meta zuper-templating-version=8.67.2609271439
+# sigil 755e916727e94f3ad7078950b44f0271
+# template-meta template-version=3.0
+# template-meta zuper-templating-version=18.4.2612031336
