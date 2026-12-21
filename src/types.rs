@@ -3,10 +3,11 @@
 #[allow(non_snake_case)]
 #[allow(unused_qualifications)]
 pub mod concrete {
+    use std::sync::Arc;
+
     use serde::Deserialize;
     use serde::Serialize;
     use serde_json::Value as AnyValue;
-    use std::sync::Arc;
     /// Specifies the origin of an object from a repo and a library.
     #[derive(Clone, Debug, Deserialize, Serialize)]
     pub struct Address {
