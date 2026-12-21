@@ -1,21 +1,23 @@
-use crate::Root;
-use crate::errors::Mf2rError;
+use std::ffi::OsStr;
+use std::fs::File;
+use std::io::Read;
+use std::path::Path;
+use std::path::PathBuf;
+
 use ciborium;
 use ciborium::de::from_reader;
 use ciborium::ser::into_writer;
 use flate2::read::GzDecoder;
 use glob::Pattern;
 use serde::de::DeserializeOwned;
-use std::ffi::OsStr;
-use std::fs::File;
-use std::io::Read;
-use std::path::Path;
-use std::path::PathBuf;
 use walkdir::WalkDir;
 use zuper_errors2::ZResult;
 use zuper_errors2::zerror;
 use zuper_errors2::zerror_from;
 use zuper_errors2::zerror_from_kv;
+
+use crate::Root;
+use crate::errors::Mf2rError;
 
 #[allow(non_camel_case_types)]
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -294,14 +296,15 @@ pub fn parse_data(contents: &[u8], format: DataFormat) -> ZResult<ciborium::valu
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-    use crate::Root;
     use zuper_errors2::ErrorLocus;
     use zuper_errors2::ErrorStability;
     use zuper_errors2::ZTestResult;
     use zuper_errors2::error_code_for_external_type;
     use zuper_errors2::ztest_bail;
     use zuper_errors2::ztest_ensure;
+
+    use super::*;
+    use crate::Root;
 
     /// An unrecognized format produces a caller-persistent `Mf2rError::UnknownFormat`.
     #[test]

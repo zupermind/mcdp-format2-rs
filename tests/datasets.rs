@@ -1,7 +1,8 @@
+use std::path::Path;
+
 use mcdp_format2_rs::Mf2rError;
 use mcdp_format2_rs::Root;
 use mcdp_format2_rs::parsing::read;
-use std::path::Path;
 use zuper_errors2::ZError;
 
 /// Convert a structured load failure for datatest's legacy error boundary.

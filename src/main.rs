@@ -1,9 +1,10 @@
+use std::path::PathBuf;
+
 use glob::Pattern;
 use mcdp_format2_rs::Mf2rError;
 use mcdp_format2_rs::Root;
 use mcdp_format2_rs::parsing::list_paths;
 use mcdp_format2_rs::parsing::read_mcdp_root;
-use std::path::PathBuf;
 use zuper_errors2::ZResult;
 use zuper_errors2::zerror_err;
 use zuper_errors2::zerror_from_kv;
@@ -114,12 +115,13 @@ include!(concat!(env!("OUT_DIR"), "/zx_main.rs"));
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use zuper_errors2::ErrorLocus;
     use zuper_errors2::ErrorStability;
     use zuper_errors2::ZTestResult;
     use zuper_errors2::ztest_bail;
     use zuper_errors2::ztest_ensure;
+
+    use super::*;
 
     /// An invalid glob pattern supplied on the command line produces
     /// `Mf2rError::InvalidPattern` and retains the concrete `glob::PatternError`.
