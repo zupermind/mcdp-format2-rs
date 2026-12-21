@@ -1,4 +1,5 @@
 imports_granularity = "Item"
+group_imports = "StdExternalCrate"
 
 # Rustfmt configuration
 
@@ -26,6 +27,6 @@ struct_lit_single_line = true
 # Allow function parameters on one line
 # fn_params_layout = "Compressed"
 
-# sigil 340087bafaaa6cd11ac31c242d274a96
-# template-meta template-version=2.1
-# template-meta zuper-templating-version=8.31.2901010000
+# sigil 1a61df5a74dbc9a849f9ab54b1e985b9
+# template-meta template-version=3.1
+# template-meta zuper-templating-version=20.5.2612202041

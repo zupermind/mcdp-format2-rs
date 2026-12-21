@@ -110,7 +110,7 @@ orbs:
 jobs:
   pre-gate:
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v5@sha256:a29b4bc5d5589114d72c9e8c3799fc98b3cceee73fa62c46f6f60fcd0d25de05
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -122,7 +122,7 @@ jobs:
         command: mkdir -p out/test-results
     - run:
         name: pre-circle-pre-gate
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-pre-gate --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-pre-gate
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-pre-gate --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-pre-gate
     - run:
         name: Verify the branch major equals the version major
         command: zuper-rs-ci-tools verify-branch-major
@@ -138,7 +138,7 @@ jobs:
     environment:
       CARGO_HOME: /root/.cargo
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v4@sha256:4d0d42e465f825795bc4c9639976075d07e164623efae64e6d01c82a07e5a00f
+    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v5@sha256:f65b82d98cca3dfab28eefb2e550a88afb0db0da5d354cffdd93509f76160382
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -160,12 +160,12 @@ jobs:
           zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools prepare-deps
     - run:
         name: pre-circle-tag-upload
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-tag-upload --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-tag-upload
+        command: saferun run --no-direnv --standalone --max-memory 4G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-tag-upload --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-tag-upload
     - run:
         name: Create release tag
         command: |
           mkdir -p out
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/tag --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools tag --extra-tag-suffix "/${Z_DISTRO}-${Z_UNIVERSE}" --allow-dirty --structured-output out/release-tag.json
+          saferun run --no-direnv --standalone --max-memory 4G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/tag --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools tag --extra-tag-suffix "/${Z_DISTRO}-${Z_UNIVERSE}" --allow-dirty --structured-output out/release-tag.json
     - run:
         name: Push release tag
         command: |
@@ -184,7 +184,7 @@ jobs:
             "refs/tags/${release_tag}:refs/tags/${release_tag}"
     - run:
         name: Upload release
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/upload --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools upload --which last-tag --allow-dirty --no-verify
+        command: saferun run --no-direnv --standalone --max-memory 4G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/upload --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools upload --which last-tag --allow-dirty --no-verify
     - store_artifacts:
         path: out/saferun
         destination: saferun
@@ -275,7 +275,7 @@ jobs:
       ZUPER_RS_LINT_OUTPUT_DIR: out/zuper-rs-lint
       ZUPER_RS_LINT_TEST_RESULTS_DIR: out/test-results
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v5@sha256:a29b4bc5d5589114d72c9e8c3799fc98b3cceee73fa62c46f6f60fcd0d25de05
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -294,10 +294,10 @@ jobs:
           zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools prepare-deps
     - run:
         name: pre-circle-lint
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-lint --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-lint
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-lint --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-lint
     - run:
         name: Prefetch locked Cargo dependencies
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/cargo-fetch --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap cargo fetch --locked
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/cargo-fetch --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap cargo fetch --locked
     - run:
         name: Report tool versions
         command: |
@@ -305,7 +305,7 @@ jobs:
           zuper-rs-lint --version
     - run:
         name: Generate zuper-rs-lint reports
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-lint run --suite ci-timeless --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-lint run --suite ci-timeless --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
     - store_test_results:
         path: out/test-results
     - store_artifacts:
@@ -401,7 +401,7 @@ jobs:
       ZUPER_RS_LINT_OUTPUT_DIR: out/zuper-rs-lint
       ZUPER_RS_LINT_TEST_RESULTS_DIR: out/test-results
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v5@sha256:a29b4bc5d5589114d72c9e8c3799fc98b3cceee73fa62c46f6f60fcd0d25de05
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -420,10 +420,10 @@ jobs:
           zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools prepare-deps
     - run:
         name: pre-circle-lint-pr-ready
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-lint-pr-ready --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-lint-pr-ready
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-lint-pr-ready --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-lint-pr-ready
     - run:
         name: Prefetch locked Cargo dependencies
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/cargo-fetch --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap cargo fetch --locked
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/cargo-fetch --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap cargo fetch --locked
     - run:
         name: Report tool versions
         command: |
@@ -434,7 +434,7 @@ jobs:
         command: zuper-rs-ci-tools resolve-pr-base
     - run:
         name: Generate pull-request readiness lint reports
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint-pr-ready --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-lint run --suite pull-request --json-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.json" --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint-pr-ready --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-lint run --suite pull-request --json-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.json" --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
     - store_test_results:
         path: out/test-results
     - store_artifacts:
@@ -530,7 +530,7 @@ jobs:
       ZUPER_RS_LINT_OUTPUT_DIR: out/zuper-rs-lint
       ZUPER_RS_LINT_TEST_RESULTS_DIR: out/test-results
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v5@sha256:a29b4bc5d5589114d72c9e8c3799fc98b3cceee73fa62c46f6f60fcd0d25de05
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -549,10 +549,10 @@ jobs:
           zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools prepare-deps
     - run:
         name: pre-circle-lint-fresh
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-lint-fresh --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-lint-fresh
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-lint-fresh --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-lint-fresh
     - run:
         name: Prefetch locked Cargo dependencies
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/cargo-fetch --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap cargo fetch --locked
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/cargo-fetch --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap cargo fetch --locked
     - run:
         name: Report tool versions
         command: |
@@ -560,7 +560,7 @@ jobs:
           zuper-rs-lint --version
     - run:
         name: Generate fresh zuper-rs-lint reports
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-lint run --suite ci-fresh --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-lint run --suite ci-fresh --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
     - store_test_results:
         path: out/test-results
     - store_artifacts:
@@ -573,7 +573,7 @@ jobs:
     environment:
       CARGO_HOME: /root/.cargo
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v5@sha256:a29b4bc5d5589114d72c9e8c3799fc98b3cceee73fa62c46f6f60fcd0d25de05
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -592,7 +592,7 @@ jobs:
           zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools prepare-deps
     - run:
         name: pre-circle-rustfmt
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-rustfmt --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-rustfmt
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-rustfmt --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-rustfmt
     - run:
         name: Report tool versions
         command: |
@@ -601,7 +601,7 @@ jobs:
           rustfmt +nightly --version
     - run:
         name: Check Rust formatting
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/rustfmt --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap cargo +nightly fmt --all -- --check
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/rustfmt --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap cargo +nightly fmt --all -- --check
     - store_artifacts:
         path: out/saferun
         destination: saferun
@@ -613,7 +613,7 @@ jobs:
       RUST_BACKTRACE: full
       ZUPER_CIRCLE_LOGICAL_JOB: test-run
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v4@sha256:4d0d42e465f825795bc4c9639976075d07e164623efae64e6d01c82a07e5a00f
+    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v5@sha256:f65b82d98cca3dfab28eefb2e550a88afb0db0da5d354cffdd93509f76160382
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -642,10 +642,10 @@ jobs:
         destination: build-stats
     - run:
         name: pre-circle-test-compile
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-test-compile --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-test-compile
+        command: saferun run --no-direnv --standalone --max-memory 8G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-test-compile --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-test-compile
     - run:
         name: Compile and archive coverage tests
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/test-compile --heartbeat 30s --stats-interval 5s -- env CARGO_LLVM_COV_TARGET_DIR=target/llvm-cov-target LLVM_PROFILE_FILE_NAME=node-${CIRCLE_NODE_INDEX}-%m-%p.profraw zuper-rs-ci-tools cargo-wrap cargo llvm-cov nextest-archive --archive-file out/nextest-coverage-tests.tar.zst --all-targets --workspace --no-default-features --profile ci --config-file .circleci/nextest.toml
+        command: saferun run --no-direnv --standalone --max-memory 8G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/test-compile --heartbeat 30s --stats-interval 5s -- env CARGO_LLVM_COV_TARGET_DIR=target/llvm-cov-target LLVM_PROFILE_FILE_NAME=node-${CIRCLE_NODE_INDEX}-%m-%p.profraw zuper-rs-ci-tools cargo-wrap cargo llvm-cov nextest-archive --archive-file out/nextest-coverage-tests.tar.zst --all-targets --workspace --no-default-features --profile ci --config-file .circleci/nextest.toml
     - run:
         name: Record per-shard coverage archive host
         command: |
@@ -658,7 +658,7 @@ jobs:
           fi
     - run:
         name: pre-circle-test-run
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-test-run --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-test-run
+        command: saferun run --no-direnv --standalone --max-memory 8G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-test-run --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-test-run
     - run:
         name: Run coverage tests
         command: |
@@ -666,7 +666,7 @@ jobs:
           # same worker, so execution cannot cross runner architectures.
           mkdir -p target/llvm-cov-target
           set +e
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/test-run --heartbeat 30s --stats-interval 5s -- env CARGO_LLVM_COV_TARGET_DIR=target/llvm-cov-target LLVM_PROFILE_FILE_NAME=node-${CIRCLE_NODE_INDEX}-%m-%p.profraw XDG_CACHE_HOME="$(pwd)/out/zuper-testing-cache/node-${CIRCLE_NODE_INDEX}" zuper-rs-ci-tools cargo-wrap cargo llvm-cov nextest --no-report --archive-file out/nextest-coverage-tests.tar.zst -v --no-fail-fast --profile ci --config-file .circleci/nextest.toml --partition slice:$((CIRCLE_NODE_INDEX + 1))/${CIRCLE_NODE_TOTAL}
+          saferun run --no-direnv --standalone --max-memory 8G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/test-run --heartbeat 30s --stats-interval 5s -- env CARGO_LLVM_COV_TARGET_DIR=target/llvm-cov-target LLVM_PROFILE_FILE_NAME=node-${CIRCLE_NODE_INDEX}-%m-%p.profraw XDG_CACHE_HOME="$(pwd)/out/zuper-testing-cache/node-${CIRCLE_NODE_INDEX}" zuper-rs-ci-tools cargo-wrap cargo llvm-cov nextest --no-report --archive-file out/nextest-coverage-tests.tar.zst -v --no-fail-fast --profile ci --config-file .circleci/nextest.toml --partition slice:$((CIRCLE_NODE_INDEX + 1))/${CIRCLE_NODE_TOTAL}
           test_status=$?
           set -e
           printf '%s\n' "${test_status}" > "out/test-status/node-${CIRCLE_NODE_INDEX}.status"
@@ -691,7 +691,7 @@ jobs:
         path: out/test-results
     - run:
         name: pre-circle-test-report
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-test-report --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-test-report
+        command: saferun run --no-direnv --standalone --max-memory 8G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-test-report --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-test-report
     - run:
         name: Verify per-shard Nextest archive host
         command: |
@@ -703,10 +703,10 @@ jobs:
           fi
     - run:
         name: Extract coverage archive
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-extract --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap cargo nextest list --archive-file out/nextest-coverage/node-0/nextest-coverage-tests.tar.zst --extract-to target/llvm-cov-target --extract-overwrite
+        command: saferun run --no-direnv --standalone --max-memory 8G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-extract --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap cargo nextest list --archive-file out/nextest-coverage/node-0/nextest-coverage-tests.tar.zst --extract-to target/llvm-cov-target --extract-overwrite
     - run:
         name: Generate coverage report
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-report --heartbeat 30s --stats-interval 5s -- env CARGO_LLVM_COV_TARGET_DIR=target/llvm-cov-target zuper-rs-ci-tools cargo-wrap cargo llvm-cov report --nextest-archive-file out/nextest-coverage/node-0/nextest-coverage-tests.tar.zst --lcov --output-path lcov.info
+        command: saferun run --no-direnv --standalone --max-memory 8G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-report --heartbeat 30s --stats-interval 5s -- env CARGO_LLVM_COV_TARGET_DIR=target/llvm-cov-target zuper-rs-ci-tools cargo-wrap cargo llvm-cov report --nextest-archive-file out/nextest-coverage/node-0/nextest-coverage-tests.tar.zst --lcov --output-path lcov.info
     - persist_to_workspace:
         root: '.'
         paths:
@@ -734,7 +734,7 @@ jobs:
     environment:
       CARGO_HOME: /root/.cargo
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v4@sha256:4d0d42e465f825795bc4c9639976075d07e164623efae64e6d01c82a07e5a00f
+    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v5@sha256:f65b82d98cca3dfab28eefb2e550a88afb0db0da5d354cffdd93509f76160382
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -762,7 +762,7 @@ jobs:
         at: '.'
     - run:
         name: pre-circle-test-upload
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-test-upload --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-test-upload
+        command: saferun run --no-direnv --standalone --max-memory 8G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-test-upload --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-test-upload
     - run:
         name: test-upload
         command: |
@@ -778,7 +778,7 @@ jobs:
                   fi
                   upload_runs=$((upload_runs + 1))
                   node="$(basename "${cache}")"
-                  saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/test-upload-${node} --heartbeat 30s --stats-interval 5s -- env XDG_CACHE_HOME="$(pwd)/${cache}" zuper-rs-ci-tools cargo-wrap make "${TARGET}" || { echo "WARNING: test-upload of ${node} failed with status $?; the upload is best-effort and does not fail the workflow" >&2; true; }
+                  saferun run --no-direnv --standalone --max-memory 8G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/test-upload-${node} --heartbeat 30s --stats-interval 5s -- env XDG_CACHE_HOME="$(pwd)/${cache}" zuper-rs-ci-tools cargo-wrap make "${TARGET}" || { echo "WARNING: test-upload of ${node} failed with status $?; the upload is best-effort and does not fail the workflow" >&2; true; }
               done
               # Success with nothing done must not look like success with uploads done.
               if [ "${upload_runs}" -eq 0 ]; then
@@ -794,7 +794,7 @@ jobs:
   test-run-aggregate:
     resource_class: small
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v5@sha256:a29b4bc5d5589114d72c9e8c3799fc98b3cceee73fa62c46f6f60fcd0d25de05
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -806,7 +806,7 @@ jobs:
     environment:
       CARGO_HOME: /root/.cargo
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v4@sha256:4d0d42e465f825795bc4c9639976075d07e164623efae64e6d01c82a07e5a00f
+    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v5@sha256:f65b82d98cca3dfab28eefb2e550a88afb0db0da5d354cffdd93509f76160382
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -857,7 +857,7 @@ jobs:
     environment:
       CARGO_HOME: /root/.cargo
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v4@sha256:4d0d42e465f825795bc4c9639976075d07e164623efae64e6d01c82a07e5a00f
+    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v5@sha256:f65b82d98cca3dfab28eefb2e550a88afb0db0da5d354cffdd93509f76160382
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -874,7 +874,7 @@ jobs:
           zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools prepare-deps
     - run:
         name: pre-circle-install-linux
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-install-linux --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-install-linux
+        command: saferun run --no-direnv --standalone --max-memory 8G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-install-linux --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-install-linux
     - run:
         name: Report tool versions
         command: |
@@ -883,7 +883,7 @@ jobs:
           make --version
     - run:
         name: Install binaries
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/install --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools install-binaries
+        command: saferun run --no-direnv --standalone --max-memory 8G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/install --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools install-binaries
     - store_artifacts:
         path: out/install-artifacts
         destination: bin
@@ -894,7 +894,7 @@ jobs:
     environment:
       CARGO_HOME: /root/.cargo
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v4@sha256:4d0d42e465f825795bc4c9639976075d07e164623efae64e6d01c82a07e5a00f
+    - image: docker.io/zupermind/zuper-rs-ci-core:z7-stage-v5@sha256:f65b82d98cca3dfab28eefb2e550a88afb0db0da5d354cffdd93509f76160382
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -911,7 +911,7 @@ jobs:
           zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools prepare-deps
     - run:
         name: pre-circle-install-linux-arm64
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-install-linux-arm64 --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-install-linux-arm64
+        command: saferun run --no-direnv --standalone --max-memory 8G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-install-linux-arm64 --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools run-if-make-target-exists pre-circle-install-linux-arm64
     - run:
         name: Report tool versions
         command: |
@@ -920,7 +920,7 @@ jobs:
           make --version
     - run:
         name: Install binaries
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/install --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools install-binaries
+        command: saferun run --no-direnv --standalone --max-memory 8G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/install --heartbeat 30s --stats-interval 5s -- zuper-rs-ci-tools cargo-wrap zuper-rs-ci-tools install-binaries
     - store_artifacts:
         path: out/install-artifacts
         destination: bin
@@ -928,7 +928,7 @@ jobs:
         path: out/saferun
         destination: saferun
 
-# sigil 3bbda786fe51603bcdbd750061550a5b
+# sigil b10c0e13826d659cb1e7bc1468f1e703
 # template-meta agent-advice=Do not modify this file directly; it is autogenerated by zuper-templating from project.rsp2.yaml. Modify project.rsp2.yaml instead; direct changes require explicit user permission.
-# template-meta template-version=3.0
-# template-meta zuper-templating-version=18.4.2612031336
+# template-meta template-version=3.1
+# template-meta zuper-templating-version=20.5.2612202041
