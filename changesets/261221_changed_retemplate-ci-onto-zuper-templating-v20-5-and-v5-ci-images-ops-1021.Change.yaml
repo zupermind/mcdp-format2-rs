@@ -1,0 +1,9 @@
+# Avoid manually changing this file - use `zuper-changetrack modify` instead
+branch: z7-stage-v3-2612-OPS-1011-retemplate-v20-5
+category: changed
+commits: []
+date: '2026-12-21'
+issues: []
+kind: ci
+status: COMPLETED
+title: Retemplate CI onto zuper-templating v20.5 and v5 CI images (OPS-1021)
